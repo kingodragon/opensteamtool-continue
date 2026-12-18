@@ -1,0 +1,52 @@
+name: Build & Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        run: cmake -S src -B build -G "Ninja Multi-Config" -DOPENSTEAMTOOL_VERSION="${{ github.event.inputs.version }}"
+
+      - name: Build Release
+        run: cmake --build build --config Release
+
+      - name: Package deploy zip
+        shell: pwsh
+        run: .\scripts\build-release.ps1 -Version "${{ github.event.inputs.version }}" -BuildDir "build\Release"
+
+      - name: Create tag
+        shell: bash
+        run: |
+          git tag ${{ github.event.inputs.version }}
+          git push origin ${{ github.event.inputs.version }}
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.version }}
+          body: |
+            ## OpenSteamTool Continue ${{ github.event.inputs.version }}
+
+            Steam build 1797451042.
+
+            ### Installation
+            1. Exit Steam completely (including tray icon).
+            2. Download and extract `OpenSteamTool-Continue-${{ github.event.inputs.version }}-win64.zip`.
+            3. Run `install.ps1` (right-click → Run with PowerShell).
+            4. Start Steam.
+          files: |
+            dist/OpenSteamTool-Continue-${{ github.event.inputs.version }}-win64.zip

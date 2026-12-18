@@ -1,0 +1,38 @@
+# opensteamtool.toml — OpenSteamTool Continue 配置
+# 位置：<Steam>/opensteamtool.toml （Steam 根目录）
+# 修改后热加载；部分配置项需重启 Steam。
+
+[log]
+# 日志级别（仅 Debug 版写入日志文件；Release 版日志被编译掉）
+# 可选：trace / debug / info / warn / error
+level = "info"
+
+[manifest]
+# 清单请求码来源（Steam 2026-09-09 之后匿名取码被限制，必须走第三方）：
+#   "manifestdex"    → https://manifest.manifestdex.com/{gid}   (当前推荐)
+#   "opensteamtool"  → https://manifest.opensteamtool.com/{gid}
+#   "wudrm"          → http://gmrc.wudrm.com/manifest/{gid}
+#   "steamrun"       → https://manifest.steam.run/api/manifest/{gid}
+# 也可以在 <Steam>/config/lua/manifest.lua 里实现 fetch_manifest_code(gid) 覆盖
+url = "manifestdex"
+timeout_resolve_ms = 5000
+timeout_connect_ms = 5000
+timeout_send_ms    = 10000
+timeout_recv_ms    = 10000
+
+[stats]
+# 自动查询统计 API 获取推荐 SteamID（没有 lua setStat 时使用）
+enable_api = true
+
+[lua]
+# 额外 lua 目录（可选），默认可省略
+# paths = []
+
+[inject]
+# 可选：向游戏进程注入库（默认关闭）
+enabled = false
+
+[remote]
+# 元数据（pattern/ipc）远程镜像；本地 opensteamtool\pattern 命中缓存时不会联网。
+# 默认使用 jsDelivr（上游）。镜像必须包含 {channel} {component} {sha256} 三个占位符。
+url_template = "https://cdn.jsdelivr.net/gh/OpenSteam001/steam-monitor@{channel}/{component}/{sha256}.toml"

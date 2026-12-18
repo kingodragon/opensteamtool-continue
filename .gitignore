@@ -1,0 +1,35 @@
+# Build output
+build/
+build-debug/
+.deps/
+dist/
+
+# Visual Studio
+*.user
+*.suo
+*.vcxproj.user
+*.sln.user
+.vs/
+
+# IDE
+.idea/
+*.code-workspace/
+
+# Temp files
+*.tmp
+*.log
+*.bak
+*.bak-*
+*~
+
+# Local deploy archives (release zips are produced in dist/ and uploaded by CI)
+*.zip
+
+# Logs from OST
+opensteamtool.log
+*.dmp
+
+# Video build artifacts
+video/voice/
+video/preview_*.png
+__pycache__/
