@@ -11,7 +11,7 @@
   <p>
     <img src="https://img.shields.io/badge/C%2B%2B-20%2B-2ea44f?logo=cplusplus&logoColor=white" alt="C++ 20+">
     <img src="https://img.shields.io/badge/CMake-3.20%2B-2ea44f?logo=cmake&logoColor=white" alt="CMake 3.20+">
-    <img src="https://img.shields.io/badge/Steam%20build-1797451042-blue" alt="Steam build 1797451042">
+    <img src="https://img.shields.io/badge/Steam%20build-1797911173-blue" alt="Steam build 1797911173">
     <img src="https://img.shields.io/badge/platform-Windows%20x64-d73a49?logo=windows&logoColor=white" alt="Windows">
     <img src="https://img.shields.io/badge/license-GPL--3.0-important" alt="GPL-3.0">
   </p>
@@ -31,7 +31,7 @@
 - **Steam library unlock** — add games to your library via lua config
 - **Automatic manifest request codes** — built-in manifestdex provider, no manual manifest files
 - **One-click install** — deploy script locates Steam, verifies the build, backs up and installs
-- **Adapted to Steam build 1797451042** — signatures and IPC metadata included
+- **Adapted to Steam build 1797911173** — signatures and IPC metadata included
 
 ---
 
@@ -57,7 +57,7 @@ cd opensteamtool-continue
 .\scripts\build-release.ps1    # produces dist\...win64.zip
 ```
 
-> ⚠️ Signatures target **Steam build 1797451042** (`steamclient64.dll` SHA256 starting with `ab7eded1…`).
+> ⚠️ Signatures target **Steam build 1797911173** (`steamclient64.dll` SHA256 starting with `86733271…`).
 
 ### 2. Configure lua
 
@@ -84,8 +84,8 @@ Click **Install** in your library.
 
 | Steam client build | Status |
 |---|---|
-| **1797451042** (2026-12-16) | ✅ supported (default signatures here) |
-| 1794536281 (2026-12) | ⚠️ historical signatures kept in `pattern/` |
+| **1797911173** (2026-12-22) | ✅ supported (default signatures here) |
+| 1797451042 (2026-12-16) | ⚠️ older build — see release v1.0.0 |
 
 > Check your build: `Get-FileHash <Steam>\steamclient64.dll -Algorithm SHA256`.
 

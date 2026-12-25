@@ -40,13 +40,13 @@ namespace {
     // Recovery: rebuild the missing entries with Steam's own builder
     // from appinfo — byte-identical to what BDD appends once the
     // association exists (depots/<id>/manifests/<branch>/{gid,size}).
-    // steamclient64.dll build 1797451042 (sha ab7eded1…):
-    //   0x5A7EC0 GetAppBranchKV(mgr, appId, &kv, branch, &flag)
-    //   0x59CBC0 BuildManifestInfo({u32 depot; u64 gid; u64 size}*,
+    // steamclient64.dll build 1797911173 (sha 86733271…):
+    //   0x5A8020 GetAppBranchKV(mgr, appId, &kv, branch, &flag)
+    //   0x59CD20 BuildManifestInfo({u32 depot; u64 gid; u64 size}*,
     //                              depotsKv, branch)     -> gid != 0
-    //   0x5A86E0 CUtlVector<DepotEntry>::GrowVector(vector, numToAdd)
-    //   0xE69010 KeyValues::FindKey   0xE69EC0 KeyValues::GetInt
-    //   0xE695A0/0xE696F0/0xE696B0 child iteration, 0xE704B0 dtor
+    //   0x5A8840 CUtlVector<DepotEntry>::GrowVector(vector, numToAdd)
+    //   0xE692F0 KeyValues::FindKey   0xE6A1A0 KeyValues::GetInt
+    //   0xE69880/0xE699D0/0xE69990 child iteration, 0xE70790 dtor
     using FnKvChild_t       = void*(__fastcall*)(const void*);
     using FnKvName_t        = const char*(__fastcall*)(const void*);
     using FnKvDtor_t        = void(__fastcall*)(void*);
@@ -60,15 +60,15 @@ namespace {
                                      CUtlVector<DepotEntry>* pDepotInfo) {
         if (!client_hModule || !pUserAppMgr || !pDepotInfo) return false;
         char* base = reinterpret_cast<char*>(client_hModule);
-        auto getBranchKV = reinterpret_cast<FnGetBranchKVF_t>(base + 0x5A7EC0);
-        auto buildInfo   = reinterpret_cast<FnBuildManifest_t>(base + 0x59CBC0);
-        auto growVector  = reinterpret_cast<FnGrowVector_t>(base + 0x5A86E0);
-        auto kvFind      = reinterpret_cast<FnKvFind_t>(base + 0xE69010);
-        auto kvGetInt    = reinterpret_cast<FnKvGetInt_t>(base + 0xE69EC0);
-        auto firstSub    = reinterpret_cast<FnKvChild_t>(base + 0xE695A0);
-        auto nextKey     = reinterpret_cast<FnKvChild_t>(base + 0xE696F0);
-        auto getName     = reinterpret_cast<FnKvName_t>(base + 0xE696B0);
-        auto kvDtor      = reinterpret_cast<FnKvDtor_t>(base + 0xE704B0);
+        auto getBranchKV = reinterpret_cast<FnGetBranchKVF_t>(base + 0x5A8020);
+        auto buildInfo   = reinterpret_cast<FnBuildManifest_t>(base + 0x59CD20);
+        auto growVector  = reinterpret_cast<FnGrowVector_t>(base + 0x5A8840);
+        auto kvFind      = reinterpret_cast<FnKvFind_t>(base + 0xE692F0);
+        auto kvGetInt    = reinterpret_cast<FnKvGetInt_t>(base + 0xE6A1A0);
+        auto firstSub    = reinterpret_cast<FnKvChild_t>(base + 0xE69880);
+        auto nextKey     = reinterpret_cast<FnKvChild_t>(base + 0xE699D0);
+        auto getName     = reinterpret_cast<FnKvName_t>(base + 0xE69990);
+        auto kvDtor      = reinterpret_cast<FnKvDtor_t>(base + 0xE70790);
 
         void* kv = nullptr;
         bool lcsFlag = false;

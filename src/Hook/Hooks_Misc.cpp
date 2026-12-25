@@ -101,8 +101,8 @@ namespace Hooks_Misc {
     void Install() {
         RESOLVE_C(CUtlBufferEnsureCapacity);
 
-        // 1797451042: GetAppIDForCurrentPipe reads [this+0x1198]
-        // (CSteamEngine::GetAppIDForCurrentPipe @ 0xA77C80).
+        // 1797911173: GetAppIDForCurrentPipe reads [this+0x1198]
+        // (CSteamEngine::GetAppIDForCurrentPipe @ 0xA77F60).
         ARM_CAPTURE_C(GetAppIDForCurrentPipe);
         ARM_CAPTURE_C(GetAppDataFromAppInfo);
 

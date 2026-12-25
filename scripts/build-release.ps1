@@ -9,7 +9,7 @@
 #    dist\OpenSteamTool-Continue-<version>-win64.zip
 # ============================================================
 param(
-    [string]$Version = 'v1.0.0',
+    [string]$Version = 'v1.1.0',
     [string]$BuildDir = ''      # 默认可自动搜索 build\Release / build
 )
 

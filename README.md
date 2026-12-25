@@ -11,7 +11,7 @@
   <p>
     <img src="https://img.shields.io/badge/C%2B%2B-20%2B-2ea44f?logo=cplusplus&logoColor=white" alt="C++ 20+">
     <img src="https://img.shields.io/badge/CMake-3.20%2B-2ea44f?logo=cmake&logoColor=white" alt="CMake 3.20+">
-    <img src="https://img.shields.io/badge/Steam%20build-1797451042-blue" alt="Steam build 1797451042">
+    <img src="https://img.shields.io/badge/Steam%20build-1797911173-blue" alt="Steam build 1797911173">
     <img src="https://img.shields.io/badge/platform-Windows%20x64-d73a49?logo=windows&logoColor=white" alt="Windows">
     <img src="https://img.shields.io/badge/license-GPL--3.0-important" alt="GPL-3.0">
   </p>
@@ -31,7 +31,7 @@
 - **Steam 库存解锁** — 通过 lua 配置把游戏加入库中
 - **自动取码** — 内置 manifestdex provider，无需手动放 manifest
 - **一键安装** — 部署脚本自动定位 Steam、校验版本、备份并安装
-- **适配 Steam build 1797451042** — 当前版本签名与 IPC 元数据已内置
+- **适配 Steam build 1797911173** — 当前版本签名与 IPC 元数据已内置
 
 ---
 
@@ -57,7 +57,7 @@ cd opensteamtool-continue
 .\scripts\build-release.ps1    # 生成 dist\...win64.zip
 ```
 
-> ⚠️ 签名适配 **Steam build 1797451042**（`steamclient64.dll` SHA256 以 `ab7eded1…` 开头）。
+> ⚠️ 签名适配 **Steam build 1797911173**（`steamclient64.dll` SHA256 以 `86733271…` 开头）。
 
 ### 2. 配置 lua
 
@@ -84,8 +84,8 @@ addappid(228989)
 
 | Steam 客户端 build | 状态 |
 |---|---|
-| **1797451042**（2026-12-16） | ✅ 已适配（本仓库默认签名） |
-| 1794536281（2026-12） | ⚠️ 历史签名仍保留在 `pattern/` |
+| **1797911173**（2026-12-22） | ✅ 已适配（本仓库默认签名） |
+| 1797451042（2026-12-16） | ⚠️ 旧版签名，见 Release v1.0.0 |
 
 > 查看本机版本：`Get-FileHash <Steam>\steamclient64.dll -Algorithm SHA256`。
 

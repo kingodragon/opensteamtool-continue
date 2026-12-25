@@ -52,10 +52,10 @@ if (Get-Process steam -ErrorAction SilentlyContinue) {
 
 # ── 3. Steam 版本检查 ────────────────────────────────────────
 # 签名（pattern/ipc）与 Steam 客户端版本一一对应。当前签名适配：
-#   client build 1797451042 (2026-12-16)
+#   client build 1797911173 (2026-12-22)
 $expect = @(
-    @{ file = 'steamclient64.dll'; sha = 'AB7EDED105E9C88BCD7A45FB34FC52A339AC99142725C53265AE98BF49F4D6B5'; name = 'steamclient' },
-    @{ file = 'SteamUI.dll';       sha = 'B14FF6E7B5B28E64C18CBBD71A8E23CDBF0C6CF9FD4B35F5E1CDD792E3C9AF21'; name = 'steamui' }
+    @{ file = 'steamclient64.dll'; sha = '86733271337F4DA121BE79DBF1112373FFE1DC96484E4F5D8882F4BDAFE0A8B1'; name = 'steamclient' },
+    @{ file = 'SteamUI.dll';       sha = '8F56C8BC2DE00EBC5768A3EEDC3220A762F80A492D27A485F58E1379FB3C9145'; name = 'steamui' }
 )
 
 $mismatch = $false
@@ -68,7 +68,7 @@ foreach ($e in $expect) {
     } else {
         $mismatch = $true
         Write-Warn "$($e.name) 版本不匹配：本机 SHA256=$h"
-        Write-Warn "本部署包适配的是 build 1797451042 的签名。版本不符时 hook 会失效。"
+        Write-Warn "本部署包适配的是 build 1797911173 的签名。版本不符时 hook 会失效。"
     }
 }
 if ($mismatch) {

@@ -11,7 +11,7 @@
 #    -RepoName opensteamtool-continue
 #    -Private             建成私有仓库
 #    -Proxy http://127.0.0.1:7890    git 推送走代理（国内网络常用，按需修改端口）
-#    -ReleaseTag v1.0.0   如果存在 dist\OpenSteamTool-Continue-<tag>-win64.zip，
+#    -ReleaseTag v1.1.0   如果存在 dist\OpenSteamTool-Continue-<tag>-win64.zip，
 #                          同时创建 GitHub Release 并上传该 zip
 # ============================================================
 param(
@@ -68,7 +68,7 @@ try {
 if (-not $existing) {
     $body = @{
         name        = $RepoName
-        description = 'Community continuation of OpenSteamTool: Steam library unlock, manifest auto-fetch, and Steam version adaptation (build 1797451042).'
+        description = 'Community continuation of OpenSteamTool: Steam library unlock, manifest auto-fetch, and Steam version adaptation (build 1797911173).'
         private     = [bool]$Private
         has_issues  = $true
         has_wiki    = $false
@@ -106,7 +106,7 @@ if ($ReleaseTag) {
     $relBody = @{
         tag_name         = $ReleaseTag
         name             = "OpenSteamTool Continue $ReleaseTag"
-        body             = "Steam build 1797451042 adaptation. Download the win64 zip, exit Steam, run install.ps1."
+        body             = "Steam build 1797911173 adaptation. Download the win64 zip, exit Steam, run install.ps1."
         draft            = $false
         prerelease       = $false
     } | ConvertTo-Json
